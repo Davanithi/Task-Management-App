@@ -1,0 +1,311 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background: #f5f6fa;
+  color: #222;
+}
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+}
+
+.app {
+  display: flex;
+  min-height: 100vh;
+  width: 100%;
+}
+
+.sidebar {
+  width: 240px;
+  min-width: 240px;
+  background: #171b2d;
+  color: white;
+  padding: 30px 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar h2 {
+  color: #7c83ff;
+  font-size: 27px;
+  margin-bottom: 50px;
+}
+
+.menu p {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 15px;
+  margin-bottom: 12px;
+  color: #b7bbca;
+  cursor: pointer;
+  border-radius: 8px;
+}
+
+.menu p.active,
+.menu p:hover {
+  background: #343a5c;
+  color: white;
+}
+
+.logout {
+  margin-top: auto;
+  display: flex;
+  gap: 12px;
+  padding: 15px;
+  cursor: pointer;
+}
+
+.main {
+  flex: 1;
+  min-width: 0;
+  padding: 35px;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 35px;
+}
+
+header h1 {
+  font-size: 29px;
+  margin-bottom: 8px;
+}
+
+header p,
+.task-heading p {
+  color: #888;
+}
+
+.profile {
+  width: 45px;
+  height: 45px;
+  background: #747bff;
+  color: white;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-weight: bold;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  margin-bottom: 35px;
+}
+
+.stat-card {
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px #00000008;
+}
+
+.stat-card svg {
+  color: #747bff;
+  margin-bottom: 15px;
+}
+
+.stat-card h3 {
+  color: #777;
+  font-size: 14px;
+  margin-bottom: 12px;
+}
+
+.stat-card h2 {
+  font-size: 28px;
+}
+
+.task-section {
+  background: white;
+  padding: 28px;
+  border-radius: 12px;
+}
+
+.task-heading {
+  margin-bottom: 25px;
+}
+
+.task-heading p {
+  margin-top: 8px;
+}
+
+.task-form,
+.task-controls {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+input,
+select {
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 7px;
+  outline: none;
+}
+
+.task-form input {
+  flex: 1;
+}
+
+button {
+  border: none;
+  cursor: pointer;
+}
+
+.task-form button {
+  background: #747bff;
+  color: white;
+  padding: 12px 18px;
+  border-radius: 7px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.search-box {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid #ddd;
+  border-radius: 7px;
+  padding: 0 12px;
+}
+
+.search-box input {
+  border: none;
+  flex: 1;
+}
+
+.task-list {
+  margin-top: 20px;
+}
+
+.task-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 10px;
+  border-bottom: 1px solid #eee;
+  gap: 15px;
+}
+
+.task-info h3 {
+  font-size: 16px;
+  margin-bottom: 12px;
+}
+
+.badges {
+  display: flex;
+  gap: 10px;
+}
+
+.priority,
+.status {
+  padding: 5px 10px;
+  border-radius: 5px;
+  font-size: 12px;
+}
+
+.high {
+  background: #ffe0e0;
+  color: #e44;
+}
+
+.medium,
+.pending {
+  background: #fff0d4;
+  color: #d98a00;
+}
+
+.low,
+.completed {
+  background: #dff7e8;
+  color: #199c58;
+}
+
+.in-progress {
+  background: #e2e5ff;
+  color: #555ddd;
+}
+
+.task-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.task-actions button {
+  background: #f1f2ff;
+  color: #6269e8;
+  padding: 9px;
+  border-radius: 6px;
+}
+
+.empty {
+  text-align: center;
+  padding: 30px;
+  color: #888;
+}
+
+@media (max-width: 900px) {
+  .stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .sidebar {
+    width: 75px;
+    min-width: 75px;
+    padding: 20px 8px;
+  }
+
+  .sidebar h2 {
+    font-size: 12px;
+    margin-bottom: 30px;
+  }
+
+  .menu p,
+  .logout {
+    font-size: 0;
+    justify-content: center;
+  }
+
+  .main {
+    padding: 15px;
+  }
+
+  .stats {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .task-section {
+    padding: 15px;
+  }
+
+  .task-form,
+  .task-controls {
+    flex-wrap: wrap;
+  }
+
+  .task-form input {
+    min-width: 100%;
+  }
+
+  .task-item {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
